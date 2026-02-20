@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DreamDecode — View Dream</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #1e1e2f, #2e2e4f, #1e1e2f, #3e3e6f);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      text-align: center;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header.hero {
+      position: relative;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    header .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+    header h1 {
+      font-size: 2em;
+      text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    .card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 700px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+      text-align: center;
+      animation: breathe 3s ease-in-out infinite alternate;
+      transition: 0.3s;
+    }
+    @keyframes breathe {
+      0% { box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+      50% { box-shadow: 0 0 30px rgba(255,255,255,0.25); }
+      100% { box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+    }
+
+    h2 { 
+      margin-top: 20px; 
+      text-shadow: 0 0 8px rgba(255,255,255,0.4); 
+    }
+
+    .badge, .chip, .emotion-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin: 4px 4px 4px 0;
+      border-radius: 14px;
+      font-size: 0.9em;
+      text-shadow: 0 0 4px rgba(255,255,255,0.5);
+      transition: 0.3s;
+    }
+    .badge { 
+      background: rgba(255, 152, 0, 0.3); 
+      color: #ff9800; 
+    }
+    .chip { 
+      background: rgba(0, 230, 118, 0.3); 
+      color: #00e676; 
+    }
+    
+    /* Emotion badges */
+    .emotion-badge.fear { 
+      background: rgba(244, 67, 54, 0.3); 
+      color: #f44336; 
+    }
+    .emotion-badge.anxiety { 
+      background: rgba(255, 152, 0, 0.3); 
+      color: #ff9800; 
+    }
+    .emotion-badge.joy { 
+      background: rgba(76, 175, 80, 0.3); 
+      color: #4caf50; 
+    }
+    .emotion-badge.sadness { 
+      background: rgba(33, 150, 243, 0.3); 
+      color: #2196f3; 
+    }
+    .emotion-badge.anger { 
+      background: rgba(233, 30, 99, 0.3); 
+      color: #e91e63; 
+    }
+    .emotion-badge.calm { 
+      background: rgba(156, 39, 176, 0.3); 
+      color: #9c27b0; 
+    }
+    .emotion-badge.surprise { 
+      background: rgba(255, 193, 7, 0.3); 
+      color: #ffc107; 
+    }
+
+    .badge:hover, .chip:hover, .emotion-badge:hover {
+      box-shadow: 0 0 12px rgba(255,255,255,0.3);
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 16px 8px;
+      cursor: pointer;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.05);
+      color: #ffffffcc;
+      text-shadow: 0 0 4px rgba(255,255,255,0.4);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 0 8px rgba(255,255,255,0.4), 0 0 15px rgba(255,255,255,0.2);
+    }
+    .btn.primary { 
+      color: #4cafef; 
+      border-color: #4cafef; 
+      text-shadow: 0 0 5px #4cafef; 
+    }
+    .btn.primary:hover {
+      box-shadow: 0 0 15px #4cafef44, 0 0 25px #4cafef22;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .section { 
+      padding: 20px; 
+    }
+
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    p { 
+      margin: 8px 0; 
+    }
+    
+    .symbol-item {
+      background: rgba(103, 58, 183, 0.2);
+      border-left: 3px solid #673ab7;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      text-align: left;
+    }
+    
+    .medical-item {
+      background: rgba(255, 87, 34, 0.1);
+      border-left: 3px solid #ff5722;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      text-align: left;
+    }
+    
+    .confidence-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      margin: 6px 0;
+      overflow: hidden;
+    }
+    
+    .confidence-fill {
+      height: 100%;
+      background: #ff5722;
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <canvas id="sparkleCanvasView"></canvas>
+    <div class="hero-content">
+      <h1>Dream Details</h1>
+      <p class="tag">Comprehensive psychological analysis</p>
+    </div>
+  </header>
+
+  <main class="section">
+
+    <!-- Dream Text -->
+    <div class="card">
+      <h2>Your Dream</h2>
+      <p>{{ dream }}</p>
+    </div>
+
+    <!-- Enhanced Analysis Section -->
+    {% if analysis.get('enhanced_analysis') %}
+    
+    <!-- Emotions -->
+    {% if analysis.emotions %}
+    <div class="card">
+      <h2>Emotional Analysis</h2>
+      <div class="chips-container">
+        {% for emotion, score in analysis.emotions.items() %}
+          <span class="emotion-badge {{ emotion.lower() }}" title="Intensity: {{ score }}">
+            {{ emotion }}: {{ "%.0f"|format(score * 100) }}%
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Psychological Symbols -->
+    {% if analysis.symbols_detailed %}
+    <div class="card">
+      <h2>Psychological Symbols</h2>
+      {% for symbol in analysis.symbols_detailed %}
+        <div class="symbol-item">
+          <strong>🔮 {{ symbol.symbol|title }}</strong><br>
+          <small style="color: #e0e0e0;">{{ symbol.meaning }}</small><br>
+          <em style="font-size: 0.85em; color: #b0b0b0;">{{ symbol.context }}</em>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Medical Context -->
+    <!-- Medical Context -->
+    {% if analysis.medical_context %}
+    <div class="card">
+      <h2>Psychological Context</h2>
+      {% for condition in analysis.medical_context %}
+        <div class="medical-item">
+          <strong>🏥 {{ condition.condition }}</strong>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="view-confidence-{{ loop.index }}"></div>
+          </div>
+          <small>Confidence: {{ (condition.confidence * 100)|int }}%</small>
+          <p style="margin: 8px 0 0 0; font-size: 0.9em;">{{ condition.description }}</p>
+        </div>
+        <script>
+          // Set confidence width for view page
+          document.addEventListener('DOMContentLoaded', function() {
+            var confidenceElement = document.getElementById('view-confidence-{{ loop.index }}');
+            if (confidenceElement) {
+              confidenceElement.style.width = '{{ (condition.confidence * 100)|int }}%';
+            }
+          });
+        </script>
+      {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% endif %}
+
+    <!-- Polarity -->
+    <div class="card">
+      <h2>Sentiment Polarity</h2>
+      <p>{{ analysis.polarity }}</p>
+      <small>
+        {% if analysis.polarity > 0.05 %}
+          Positive
+        {% elif analysis.polarity < -0.05 %}
+          Negative  
+        {% else %}
+          Neutral
+        {% endif %}
+      </small>
+    </div>
+
+    <!-- Themes -->
+    <div class="card section-chips">
+      <h2>Themes</h2>
+      <div class="chips-container">
+        {% for t in analysis.themes %}
+          <span class="badge">{{ t }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Keywords -->
+    <div class="card section-chips">
+      <h2>Keywords</h2>
+      <div class="chips-container">
+        {% for k in analysis.keywords %}
+          <span class="chip">{{ k }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Enhanced Interpretation -->
+    <div class="card">
+      <h2>Psychological Interpretation</h2>
+      {% if analysis.psychological_interpretation %}
+        <p>{{ analysis.psychological_interpretation }}</p>
+      {% else %}
+        <p>{{ analysis.interpretation }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <a class="btn" href="{{ url_for('write') }}">✍️ New Dream</a>
+      <a class="btn primary" href="{{ url_for('history') }}">📜 View History</a>
+    </div>
+
+  </main>
+
+  <script>
+    // Sparkle canvas for header
+    const canvasV = document.getElementById('sparkleCanvasView');
+    const ctxV = canvasV.getContext('2d');
+
+    function resizeCanvasV() {
+      canvasV.width = window.innerWidth;
+      canvasV.height = document.querySelector('.hero').offsetHeight;
+    }
+    resizeCanvasV();
+    window.addEventListener('resize', resizeCanvasV);
+
+    const starsV = [];
+    for(let i=0;i<120;i++){
+      starsV.push({
+        x: Math.random()*canvasV.width,
+        y: Math.random()*canvasV.height,
+        r: Math.random()*1.8+0.2,
+        a: Math.random()*0.9+0.1,
+        v: Math.random()*0.02+0.005
+      });
+    }
+
+    function drawStarsV(){
+      ctxV.clearRect(0,0,canvasV.width,canvasV.height);
+      for(const s of starsV){
+        s.a += (Math.random()*s.v - s.v/2);
+        if(s.a<0.05) s.a=0.05;
+        if(s.a>1) s.a=1;
+        ctxV.beginPath();
+        ctxV.fillStyle = "rgba(255,255,255," + s.a + ")";
+        ctxV.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctxV.fill();
+      }
+      requestAnimationFrame(drawStarsV);
+    }
+    drawStarsV();
+
+    // Animate confidence bars
+    document.addEventListener('DOMContentLoaded', function() {
+        const bars = document.querySelectorAll('.confidence-fill');
+        bars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 800);
+        });
+    });
+  </script>
+</body>
+</html>

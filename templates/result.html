@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DreamDecode — Analysis</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a1b3a 0%, #2d1b69 50%, #1a1b3a 100%);
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    header.hero {
+      position: relative;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 100%);
+    }
+    
+    header .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      width: 90%;
+    }
+
+    .header-title {
+      font-size: 2.5em;
+      margin: 0 0 8px 0;
+      background: linear-gradient(135deg, #fff, #a8e6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 300;
+    }
+
+    .header-tag {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.1em;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 700px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .badge, .chip, .emotion-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      margin: 5px;
+      border-radius: 12px;
+      font-size: 0.9em;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .badge { 
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(255, 152, 0, 0.15));
+      color: #ffb74d; 
+    }
+    
+    .chip { 
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.3), rgba(0, 230, 118, 0.15));
+      color: #69f0ae; 
+    }
+    
+    .emotion-badge.fear { 
+      background: linear-gradient(135deg, rgba(244, 67, 54, 0.3), rgba(244, 67, 54, 0.15));
+      color: #ff8a80; 
+    }
+    
+    .emotion-badge.anxiety { 
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(255, 152, 0, 0.15));
+      color: #ffcc80; 
+    }
+    
+    .emotion-badge.joy { 
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(76, 175, 80, 0.15));
+      color: #a5d6a7; 
+    }
+    
+    .emotion-badge.sadness { 
+      background: linear-gradient(135deg, rgba(33, 150, 243, 0.3), rgba(33, 150, 243, 0.15));
+      color: #90caf9; 
+    }
+    
+    .emotion-badge.anger { 
+      background: linear-gradient(135deg, rgba(233, 30, 99, 0.3), rgba(233, 30, 99, 0.15));
+      color: #f48fb1; 
+    }
+    
+    .emotion-badge.calm { 
+      background: linear-gradient(135deg, rgba(156, 39, 176, 0.3), rgba(156, 39, 176, 0.15));
+      color: #ce93d8; 
+    }
+    
+    .emotion-badge.surprise { 
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.3), rgba(255, 193, 7, 0.15));
+      color: #fff59d; 
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 10px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn.primary { 
+      color: #64b5f6; 
+      border-color: #64b5f6; 
+      background: rgba(100, 181, 246, 0.1);
+    }
+
+    .btn.primary:hover {
+      background: rgba(100, 181, 246, 0.2);
+    }
+
+    canvas {
+      margin: 20px auto;
+      max-width: 400px;
+      display: block;
+    }
+
+    .symbol-item {
+      background: rgba(103, 58, 183, 0.15);
+      border-left: 3px solid #673ab7;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      text-align: left;
+      border: 1px solid rgba(103, 58, 183, 0.3);
+    }
+
+    .confidence-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 4px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    
+    .confidence-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #ff5722, #ff8a65);
+      transition: width 1s ease;
+    }
+
+    .medical-card {
+      background: rgba(255,87,34,0.08);
+      border: 1px solid rgba(255,87,34,0.3);
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .section {
+      padding: 20px;
+    }
+
+    .actions {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="header-title">Dream Analysis</h1>
+      <p class="header-tag">Advanced psychological insights into your dream</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <!-- Dream Text -->
+    <div class="card">
+      <h2>Your Dream</h2>
+      <p style="color: #e3f2fd; line-height: 1.6; text-align: left; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">{{ dream }}</p>
+    </div>
+
+    <!-- Sentiment & Emotion Charts -->
+    <div class="card">
+      <h2>Emotional Analysis</h2>
+      
+      <h3>Overall Sentiment</h3>
+      <canvas id="sentimentChart"></canvas>
+      <p style="color: rgba(255,255,255,0.8);">Polarity: <strong style="color: #64b5f6;">{{ analysis.polarity }}</strong></p>
+      
+      <h3>Emotion Breakdown</h3>
+      <canvas id="emotionChart"></canvas>
+      
+      <div style="margin-top: 20px;">
+        {% if analysis.emotions %}
+          {% for emotion, score in analysis.emotions.items() %}
+            <span class="emotion-badge {{ emotion.lower() }}" title="Confidence: {{ (score * 100)|int }}%">
+              {{ emotion }}: {{ (score * 100)|int }}%
+            </span>
+          {% endfor %}
+        {% else %}
+          <p style="color: rgba(255,255,255,0.6);">No strong emotions detected</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Psychological Symbols -->
+    {% if analysis.symbols_detailed %}
+    <div class="card">
+      <h2>Psychological Symbols</h2>
+      {% for symbol in analysis.symbols_detailed %}
+        <div class="symbol-item">
+          <strong style="color: #b39ddb;">🔮 {{ symbol.symbol|title }}</strong><br>
+          <small style="color: #e3f2fd;">{{ symbol.meaning }}</small><br>
+          <em style="color: #90a4ae; font-size: 0.9em;">{{ symbol.context }}</em>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Medical Context -->
+    {% if analysis.medical_context %}
+    <div class="card">
+      <h2>Psychological Context</h2>
+      {% for condition in analysis.medical_context %}
+        <div class="medical-card">
+          <strong style="color: #ffab91; font-size: 1.1em;">🏥 {{ condition.condition }}</strong>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidence-{{ loop.index }}"></div>
+          </div>
+          <small style="color: #ffab91;">Confidence: {{ (condition.confidence * 100)|int }}%</small>
+          <p style="margin: 10px 0 0 0; color: #e3f2fd; font-size: 0.9em;">{{ condition.description }}</p>
+        </div>
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            var confidenceElement = document.getElementById('confidence-{{ loop.index }}');
+            if (confidenceElement) {
+              setTimeout(function() {
+                confidenceElement.style.width = '{{ (condition.confidence * 100)|int }}%';
+              }, 300);
+            }
+          });
+        </script>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Themes -->
+    <div class="card">
+      <h2>Themes</h2>
+      {% for t in analysis.themes %}
+        <span class="badge">{{ t }}</span>
+      {% endfor %}
+    </div>
+
+    <!-- Keywords -->
+    <div class="card">
+      <h2>Keywords</h2>
+      {% for k in analysis.keywords %}
+        <span class="chip">{{ k }}</span>
+      {% endfor %}
+    </div>
+
+    <!-- Interpretation -->
+    <div class="card">
+      <h2>Psychological Interpretation</h2>
+      <p style="color: #e3f2fd; line-height: 1.6; text-align: left; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+        {{ analysis.psychological_interpretation }}
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="{{ url_for('write') }}">✍️ New Dream</a>
+      <a class="btn primary" href="{{ url_for('history') }}">📜 Save To History</a>
+    </div>
+  </main>
+
+  <script>
+    // Sentiment Chart
+    const ctxChart = document.getElementById('sentimentChart').getContext('2d');
+    const breakdown = JSON.parse('{{ breakdown_json | safe }}');
+
+    new Chart(ctxChart, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(breakdown),
+            datasets: [{
+                data: Object.values(breakdown),
+                backgroundColor: ['#66bb6a', '#90a4ae', '#ef5350'],
+                borderWidth: 0,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: 'white',
+                        font: { size: 12 }
+                    }
+                }
+            }
+        }
+    });
+
+    // Emotion Chart
+    const emotionCtx = document.getElementById('emotionChart').getContext('2d');
+    const emotions = JSON.parse('{{ emotions_json | safe }}');
+
+    new Chart(emotionCtx, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(emotions),
+            datasets: [{
+                data: Object.values(emotions),
+                backgroundColor: [
+                    '#f44336', '#ff9800', '#4caf50', '#2196f3', 
+                    '#e91e63', '#9c27b0', '#ffc107'
+                ],
+                borderRadius: 5,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { 
+                    beginAtZero: true, 
+                    max: 1,
+                    ticks: { color: 'white' },
+                    grid: { color: 'rgba(255,255,255,0.1)' }
+                },
+                x: {
+                    ticks: { color: 'white' },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+  </script>
+</body>
+</html>

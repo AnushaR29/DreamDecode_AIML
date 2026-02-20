@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>DreamDecode — Write Dream</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    /* Single Page Container - No Scroll */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #1e1e2f, #2e2e4f, #1e1e2f, #3e3e6f);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Main Container - Centered */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      height: 95vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header - Fixed at Top */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 3.2em;
+      margin: 0 0 8px 0;
+      background: linear-gradient(135deg, #fff, #a8e6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 300;
+    }
+
+    .header .tagline {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .nav-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.primary {
+      background: rgba(76, 175, 239, 0.15);
+      border-color: rgba(76, 175, 239, 0.5);
+    }
+
+    /* Main Content Area */
+    .content-area {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 30px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      margin-bottom: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+
+    /* Advanced Language Selector */
+    .language-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .language-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .language-dropdown {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 140px;
+    }
+
+    .language-dropdown:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    /* Voice Controls */
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .voice-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(76, 175, 80, 0.6);
+      background: rgba(76, 175, 80, 0.1);
+      color: #4caf50;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .voice-btn:hover {
+      background: rgba(76, 175, 80, 0.2);
+      border-color: rgba(76, 175, 80, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .voice-btn.recording {
+      background: rgba(244, 67, 54, 0.2);
+      border-color: rgba(244, 67, 54, 0.8);
+      color: #f44336;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.4); }
+      70% { box-shadow: 0 0 0 6px rgba(244, 67, 54, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+    }
+
+    .mic-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .voice-status {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.05);
+      padding: 5px 10px;
+      border-radius: 6px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .voice-status.recording {
+      color: #f44336;
+      background: rgba(244, 67, 54, 0.1);
+    }
+
+    /* Horizontal Broad Text Area - ChatGPT Style */
+    .text-area-container {
+      position: relative;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .broad-textarea {
+      width: 100%;
+      flex-grow: 1;
+      min-height: 120px;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      line-height: 1.6;
+      resize: none;
+      outline: none;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .broad-textarea:focus {
+      border-color: rgba(76, 175, 239, 0.6);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 2px rgba(76, 175, 239, 0.1);
+    }
+
+    .broad-textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+      font-size: 14px;
+    }
+
+    /* Text Area Footer */
+    .textarea-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      flex-shrink: 0;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .char-count strong {
+      color: rgba(255,255,255,0.9);
+      font-size: 13px;
+    }
+
+    .min-chars {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Premium Submit Button */
+    .submit-section {
+      text-align: center;
+      margin-top: 20px;
+      flex-shrink: 0;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      padding: 14px 35px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Tips */
+    .tips {
+      text-align: center;
+      margin-top: 15px;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 20px 15px;
+        height: 90vh;
+      }
+      
+      .header h1 {
+        font-size: 2.2em;
+      }
+      
+      .header .tagline {
+        font-size: 1em;
+      }
+      
+      .controls-bar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+      }
+      
+      .voice-controls {
+        justify-content: center;
+      }
+      
+      .content-area {
+        padding: 20px;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .main-container {
+        padding: 20px 20px;
+      }
+      
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 5px;
+      }
+      
+      .header .tagline {
+        font-size: 1em;
+        margin-bottom: 15px;
+      }
+      
+      .quick-actions {
+        margin-bottom: 20px;
+      }
+    }
+    /* Premium Language Selector */
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-label {
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.language-dropdown {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  min-width: 160px;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.language-dropdown:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.5);
+  transform: translateY(-1px);
+}
+
+.language-dropdown:focus {
+  outline: none;
+  border-color: rgba(76, 175, 239, 0.6);
+  box-shadow: 0 0 0 2px rgba(76, 175, 239, 0.2);
+}
+
+.language-dropdown option {
+  background: #2a1833;
+  color: white;
+  padding: 10px;
+}
+  </style>
+</head>
+<body>
+  <!-- Single Page Container -->
+  <div class="main-container">
+    
+    <!-- Header - Now Visible -->
+    <div class="header">
+      <h1>DreamDecode</h1>
+      <p class="tagline">Uncover the hidden meanings of your dreams</p>
+      
+      <div class="quick-actions">
+        <a class="nav-btn primary" href="{{ url_for('write') }}">✨ New Dream</a>
+        <a class="nav-btn" href="{{ url_for('history') }}">📜 View History</a>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <form class="dream-form" action="{{ url_for('analyze') }}" method="POST">
+      <div class="content-area">
+        
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+          <!-- Language Selector -->
+          <div class="language-selector">
+            <span class="language-label">Language:</span>
+            <select name="language" id="language" class="language-dropdown">
+              <option value="en">English</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="es">Español (Spanish)</option>
+              <option value="fr">Français (French)</option>
+            </select>
+          </div>
+
+          <!-- Voice Controls -->
+          <div class="voice-controls">
+            <button type="button" class="voice-btn" id="recordBtn" onclick="toggleRecording()">
+              <svg class="mic-icon" viewBox="0 0 24 24">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+              </svg>
+              Record
+            </button>
+            <div class="voice-status" id="voiceStatus">
+              Ready to record
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Broad Text Area -->
+        <div class="text-area-container">
+          <textarea 
+            name="dream_text" 
+            id="dream_text" 
+            class="broad-textarea"
+            placeholder="Describe your dream in detail... What happened? How did you feel? What stood out to you?"
+            required
+            oninput="updateCharCount(this)"
+          ></textarea>
+          
+          <div class="textarea-footer">
+            <div class="char-count">
+              <strong id="charCount">0</strong> characters
+            </div>
+            <div class="min-chars">
+              Minimum 50 characters recommended
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="submit-section">
+        <button class="submit-btn" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+          Analyze Dream
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  // Voice Recording Functionality
+  let recognition = null;
+  let isRecording = false;
+  let finalTranscript = '';
+
+  function toggleRecording() {
+    if (!isRecording) {
+      startRecording();
+    } else {
+      stopRecording();
+    }
+  }
+
+  function startRecording() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      showVoiceStatus('Voice recording not supported', 'error');
+      return;
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = document.getElementById('language').value;
+
+    recognition.onstart = function() {
+      isRecording = true;
+      document.getElementById('recordBtn').classList.add('recording');
+      document.getElementById('recordBtn').innerHTML = `
+        <svg class="mic-icon" viewBox="0 0 24 24">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+          <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+        Stop
+      `;
+      showVoiceStatus('🎤 Recording... Speak now', 'recording');
+    };
+
+    recognition.onresult = function(event) {
+      let interimTranscript = '';
+      
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript + ' ';
+        } else {
+          interimTranscript += transcript;
+        }
+      }
+      
+      document.getElementById('dream_text').value = finalTranscript + interimTranscript;
+      updateCharCount(document.getElementById('dream_text'));
+    };
+
+    recognition.onerror = function(event) {
+      console.error('Speech recognition error', event.error);
+      showVoiceStatus('Error: ' + event.error, 'error');
+      stopRecording();
+    };
+
+    recognition.onend = function() {
+      if (isRecording) {
+        recognition.start();
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch (error) {
+      showVoiceStatus('Cannot start recording', 'error');
+    }
+  }
+
+  function stopRecording() {
+    if (recognition) {
+      recognition.stop();
+    }
+    isRecording = false;
+    document.getElementById('recordBtn').classList.remove('recording');
+    document.getElementById('recordBtn').innerHTML = `
+      <svg class="mic-icon" viewBox="0 0 24 24">
+        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+      </svg>
+      Record
+    `;
+    showVoiceStatus('✅ Recording complete', 'success');
+  }
+
+  function showVoiceStatus(message, type) {
+    const statusElement = document.getElementById('voiceStatus');
+    statusElement.textContent = message;
+    
+    statusElement.classList.remove('recording', 'error', 'success');
+    if (type === 'recording') {
+      statusElement.classList.add('recording');
+    }
+  }
+
+  // Character Count
+  function updateCharCount(textarea) {
+    const charCount = textarea.value.length;
+    document.getElementById('charCount').textContent = charCount;
+  }
+
+  // Language Change Handler
+  document.getElementById('language').addEventListener('change', function() {
+    if (isRecording && recognition) {
+      recognition.stop();
+      setTimeout(() => {
+        recognition.lang = this.value;
+        recognition.start();
+      }, 100);
+    }
+  });
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    updateCharCount(document.getElementById('dream_text'));
+  });
+  </script>
+</body>
+</html>
