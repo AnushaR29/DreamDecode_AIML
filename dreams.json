@@ -35,105 +35,6 @@
         "language": "en"
     },
     {
-        "dream": "na innaiku kanavu kanden like na nala shopping poren frnds oda velila vandha periya strom vandhu water la adichitu apdiye pora mari varudhu",
-        "analysis": {
-            "polarity": 0.0,
-            "keywords": [
-                "innaiku",
-                "kanavu",
-                "kanden",
-                "nala",
-                "shopping",
-                "poren",
-                "frnd",
-                "oda",
-                "velila",
-                "vandha",
-                "periya",
-                "strom"
-            ],
-            "themes": [
-                "No strong theme detected"
-            ],
-            "interpretation": "The overall tone of this dream feels **neutral** (polarity 0.0). No obvious recurring theme detected \u2014 your dream may be personal. Notable symbols/words: innaiku, kanavu, kanden, nala, shopping, poren \u2014 consider reflecting on them. Reflect on recent events/relationships connected to these symbols.",
-            "breakdown": {
-                "Positive": 0.0,
-                "Neutral": 1.0,
-                "Negative": 0.0
-            },
-            "emotions": {
-                "Anger": 0.6
-            },
-            "symbols": [
-                "water"
-            ],
-            "symbols_detailed": [
-                {
-                    "symbol": "water",
-                    "meaning": "Emotions, subconscious mind, spiritual cleansing",
-                    "context": "Calm water = peace; turbulent water = emotional turmoil"
-                }
-            ],
-            "medical_context": [],
-            "psychological_interpretation": "This dream is dominated by **anger** emotions. The **water** symbol suggests emotions, subconscious mind, spiritual cleansing. This dream pattern suggests healthy emotional processing.",
-            "enhanced_analysis": true
-        },
-        "language": "en"
-    },
-    {
-        "dream": "i just being in  ahappiest moment like ent for shopping with my friend which is my school friend , she buyed me things and we talked more and comming outside of the mall which is presented in under and above there is more water flowing heavly like flood , we got drawned and comming up then we are seeing people floating and moving in deep water",
-        "analysis": {
-            "polarity": 0.2,
-            "keywords": [
-                "ahappiest",
-                "moment",
-                "ent",
-                "shop",
-                "friend",
-                "school",
-                "buy",
-                "thing",
-                "talk",
-                "comme",
-                "mall",
-                "present"
-            ],
-            "themes": [
-                "Memory / Nostalgia",
-                "Achievement / Success"
-            ],
-            "interpretation": "The overall tone of this dream feels **positive** (polarity 0.2). Major theme(s): Memory / Nostalgia, Achievement / Success. Notable symbols/words: ahappiest, moment, ent, shop, friend, school \u2014 consider reflecting on them. This dream hints at motivation \u2014 perhaps you are working toward goals.",
-            "breakdown": {
-                "Positive": 0.2,
-                "Neutral": 0.8,
-                "Negative": 0.0
-            },
-            "emotions": {
-                "Joy": 0.7
-            },
-            "symbols": [
-                "water",
-                "school"
-            ],
-            "symbols_detailed": [
-                {
-                    "symbol": "water",
-                    "meaning": "Emotions, subconscious mind, spiritual cleansing",
-                    "context": "Calm water = peace; turbulent water = emotional turmoil"
-                },
-                {
-                    "symbol": "school",
-                    "meaning": "Life lessons, learning, self-evaluation",
-                    "context": "Often appears during periods of personal growth"
-                }
-            ],
-            "medical_context": [],
-            "psychological_interpretation": "This dream is dominated by **joy** emotions. The **water** symbol suggests emotions, subconscious mind, spiritual cleansing. This reflects positive emotional states and personal satisfaction. This dream pattern suggests healthy emotional processing.",
-            "enhanced_analysis": true
-        },
-        "language": "en"
-    },
-    {
         "dream": "i just being in  ahappiest moment like ent for shopping with my friend which is my school friend , she buyed me things and we talked more and comming outside of the mall which is presented in under and above there is more water flowing heavly like flood , we got drawned and comming up then we are seeing people floating and moving in deep water",
         "analysis": {
             "polarity": 0.2,
@@ -958,5 +859,150 @@
         "language": "en",
         "input_language": "en",
         "translated_for_analysis": "\"I decide to run to the school, but my legs feel sluggish and heavy, like I am moving through water. When I finally arrive, I find myself in a packed auditorium, and suddenly I am naked. No one else seems to notice, which only amplifies my feeling of panic and humiliation. The faces in the crowd are a mix of friends, family, and strangers, but their features are distorted and unfamiliar.\""
+    },
+    {
+        "dream": "I was fallen from the mountain",
+        "analysis": {
+            "polarity": 0.0,
+            "keywords": [
+                "fall",
+                "mountain"
+            ],
+            "themes": [
+                "Fear / Anxiety"
+            ],
+            "interpretation": "The overall tone of this dream feels **neutral** (polarity 0.0). Major theme(s): Fear / Anxiety. Notable symbols/words: fall, mountain \u2014 consider reflecting on them. You might be experiencing some anxiety \u2014 journaling daily can help.",
+            "breakdown": {
+                "Positive": 0.0,
+                "Neutral": 1.0,
+                "Negative": 0.0
+            },
+            "emotions": {
+                "Fear": 0.9
+            },
+            "symbols": [],
+            "symbols_detailed": [],
+            "medical_context": [
+                {
+                    "condition": "Anxiety Disorder",
+                    "confidence": 0.7,
+                    "description": "Excessive fear or worry affecting daily life"
+                }
+            ],
+            "psychological_interpretation": "Based on your dream featuring **fall, mountain**, the analysis reveals: The dream is dominated by **intense fear and apprehension**. Falling dreams typically relate to insecurities or fear of losing control. This pattern may relate to **Anxiety Disorder** - Excessive fear or worry affecting daily life Your subconscious appears to be processing everyday experiences.",
+            "enhanced_analysis": true
+        },
+        "language": "en",
+        "input_language": "en",
+        "translated_for_analysis": "I was fallen from the mountain"
+    },
+    {
+        "dream": "yesterday i was fallen from the mountain then suddenly i woke up",
+        "analysis": {
+            "polarity": 0.0,
+            "keywords": [
+                "yesterday",
+                "fall",
+                "mountain",
+                "wake"
+            ],
+            "themes": [
+                "Fear / Anxiety"
+            ],
+            "interpretation": "The overall tone of this dream feels **neutral** (polarity 0.0). Major theme(s): Fear / Anxiety. Notable symbols/words: yesterday, fall, mountain, wake \u2014 consider reflecting on them. You might be experiencing some anxiety \u2014 journaling daily can help.",
+            "breakdown": {
+                "Positive": 0.0,
+                "Neutral": 1.0,
+                "Negative": 0.0
+            },
+            "emotions": {
+                "Fear": 0.9,
+                "Surprise": 0.6
+            },
+            "symbols": [],
+            "symbols_detailed": [],
+            "medical_context": [
+                {
+                    "condition": "Anxiety Disorder",
+                    "confidence": 0.7,
+                    "description": "Excessive fear or worry affecting daily life"
+                }
+            ],
+            "psychological_interpretation": "Based on your dream featuring **yesterday, fall, mountain**, the analysis reveals: The dream is dominated by **intense fear and apprehension**. Falling dreams typically relate to insecurities or fear of losing control. This pattern may relate to **Anxiety Disorder** - Excessive fear or worry affecting daily life Your subconscious appears to be processing everyday experiences.",
+            "enhanced_analysis": true
+        },
+        "language": "en",
+        "input_language": "en",
+        "translated_for_analysis": "yesterday i was fallen from the mountain then suddenly i woke up"
+    },
+    {
+        "dream": "yesterday i wass fallen form the mountain suddenly i woke up",
+        "analysis": {
+            "polarity": 0.0,
+            "keywords": [
+                "yesterday",
+                "wass",
+                "fallen",
+                "form",
+                "mountain",
+                "wake"
+            ],
+            "themes": [
+                "Fear / Anxiety"
+            ],
+            "interpretation": "The overall tone of this dream feels **neutral** (polarity 0.0). Major theme(s): Fear / Anxiety. Notable symbols/words: yesterday, wass, fallen, form, mountain, wake \u2014 consider reflecting on them. You might be experiencing some anxiety \u2014 journaling daily can help.",
+            "breakdown": {
+                "Positive": 0.0,
+                "Neutral": 1.0,
+                "Negative": 0.0
+            },
+            "emotions": {
+                "Fear": 0.9,
+                "Surprise": 0.6
+            },
+            "symbols": [],
+            "symbols_detailed": [],
+            "medical_context": [
+                {
+                    "condition": "Anxiety Disorder",
+                    "confidence": 0.7,
+                    "description": "Excessive fear or worry affecting daily life"
+                }
+            ],
+            "psychological_interpretation": "Based on your dream featuring **yesterday, wass, fallen**, the analysis reveals: The dream is dominated by **intense fear and apprehension**. Falling dreams typically relate to insecurities or fear of losing control. This pattern may relate to **Anxiety Disorder** - Excessive fear or worry affecting daily life Your subconscious appears to be processing everyday experiences.",
+            "enhanced_analysis": true
+        },
+        "language": "en",
+        "input_language": "en",
+        "translated_for_analysis": "yesterday i wass fallen form the mountain suddenly i woke up"
+    },
+    {
+        "dream": "Pei kanavula vandhuchu",
+        "analysis": {
+            "polarity": 0.0,
+            "keywords": [
+                "pei",
+                "kanavula",
+                "vandhuchu"
+            ],
+            "themes": [
+                "No strong theme detected"
+            ],
+            "interpretation": "The overall tone of this dream feels **neutral** (polarity 0.0). No obvious recurring theme detected \u2014 your dream may be personal. Notable symbols/words: pei, kanavula, vandhuchu \u2014 consider reflecting on them. Reflect on recent events/relationships connected to these symbols.",
+            "breakdown": {
+                "Positive": 0.0,
+                "Neutral": 1.0,
+                "Negative": 0.0
+            },
+            "emotions": {},
+            "symbols": [],
+            "symbols_detailed": [],
+            "medical_context": [],
+            "psychological_interpretation": "Based on your dream featuring **pei, kanavula, vandhuchu**, the analysis reveals: Your subconscious appears to be processing everyday experiences.",
+            "enhanced_analysis": true
+        },
+        "language": "en",
+        "input_language": "en",
+        "translated_for_analysis": "Pei kanavula vandhuchu"
     }
 ]
